@@ -1,0 +1,105 @@
+HELP.md
+target/
+.mvn/wrapper/maven-wrapper.jar
+!**/src/main/**/target/
+!**/src/test/**/target/
+
+### STS ###
+.apt_generated
+.classpath
+.factorypath
+.project
+.settings
+.springBeans
+.sts4-cache
+
+### IntelliJ IDEA ###
+.idea
+*.iws
+*.iml
+*.ipr
+
+### NetBeans ###
+/nbproject/private/
+/nbbuild/
+/dist/
+/nbdist/
+/.nb-gradle/
+build/
+!**/src/main/**/build/
+!**/src/test/**/build/
+
+### VS Code ###
+.vscode/
+
+### Build Artifacts ###
+*.jar
+*.war
+*.ear
+*.zip
+*.class
+dependency-reduced-pom.xml
+out/
+
+### Test Coverage ###
+jacoco.exec
+jacoco-report/
+coverage/
+*.coverage
+surefire-reports/
+failsafe-reports/
+
+### Environment & Secrets ###
+.env
+.env.local
+.env.*.local
+.env.prod
+.env.development
+application-local.properties
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+keystore
+truststore
+
+### Application Logs ###
+*.log
+*.log.*
+logs/
+log/
+
+### Database Files ###
+*.h2.db
+*.mv.db
+*.trace.db
+*.lock.db
+metastore_db/
+*.db
+*.sqlite
+*.sqlite3
+
+### OS Files ###
+.DS_Store
+.AppleDouble
+.LSOverride
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+.directory
+.Trash-*
+*~
+*.swp
+*.swo
+*.swn
+
+### Docker ###
+docker-compose.override.yml
+.docker/
+
+### Misc ###
+*.tmp
+*.temp
+*.bak
+*.pid
