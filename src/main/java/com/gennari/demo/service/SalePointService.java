@@ -32,6 +32,12 @@ public class SalePointService {
         log.info("Cache initialized with {} sale points", salePointsCache.size());
     }
 
+    public void resetCache() {
+        log.info("Resetting sale points cache");
+        salePointsCache.clear();
+        initializeCache();
+    }
+
     public List<SalePointDTO> getAllSalePoints() {
         return salePointsCache.entrySet().stream()
                 .map(entry -> new SalePointDTO(entry.getKey(), entry.getValue()))

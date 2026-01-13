@@ -39,6 +39,12 @@ public class CostGraphService {
         log.info("Cost graph initialized with 14 edges");
     }
 
+    public void resetGraph() {
+        log.info("Resetting cost graph");
+        adjacencyList.clear();
+        initializeGraph();
+    }
+
     public void addEdge(Integer idA, Integer idB, Integer cost) {
         // Validate nodes exist
         salePointService.getSalePointById(idA);
@@ -64,19 +70,26 @@ public class CostGraphService {
         salePointService.getSalePointById(idA);
         salePointService.getSalePointById(idB);
 
-        // Remove bidirectional edge
-        boolean removedA = adjacencyList.computeIfPresent(idA, (k, neighbors) -> {
-            neighbors.remove(idB);
-            return neighbors.isEmpty() ? null : neighbors;
-        }) != null;
+        // Check if edge exists before attempting removal
+        ConcurrentHashMap<Integer, Integer> neighborsA = adjacencyList.get(idA);
+        boolean edgeExists = neighborsA != null && neighborsA.containsKey(idB);
 
-        boolean removedB = adjacencyList.computeIfPresent(idB, (k, neighbors) -> {
-            neighbors.remove(idA);
-            return neighbors.isEmpty() ? null : neighbors;
-        }) != null;
-
-        if (!removedA && !removedB) {
+        if (!edgeExists) {
             throw new InvalidCostException("No edge exists between " + idA + " and " + idB);
+        }
+
+        // Remove bidirectional edge
+        neighborsA.remove(idB);
+        if (neighborsA.isEmpty()) {
+            adjacencyList.remove(idA);
+        }
+
+        ConcurrentHashMap<Integer, Integer> neighborsB = adjacencyList.get(idB);
+        if (neighborsB != null) {
+            neighborsB.remove(idA);
+            if (neighborsB.isEmpty()) {
+                adjacencyList.remove(idB);
+            }
         }
 
         log.info("Removed edge: {} <-> {}", idA, idB);
