@@ -3,6 +3,9 @@ package com.gennari.demo.controller;
 import com.gennari.demo.model.dto.CostDTO;
 import com.gennari.demo.model.dto.NeighborDTO;
 import com.gennari.demo.model.dto.ShortestPathDTO;
+import com.gennari.demo.service.CostGraphService;
+import com.gennari.demo.service.SalePointService;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -17,6 +20,19 @@ class CostGraphControllerTest {
 
     @Autowired
     private TestRestTemplate restTemplate;
+
+    @Autowired
+    private SalePointService salePointService;
+
+    @Autowired
+    private CostGraphService costGraphService;
+
+    @BeforeEach
+    void setUp() {
+        // Reset state before each test to avoid interference from other tests
+        salePointService.resetCache();
+        costGraphService.resetGraph();
+    }
 
     @Test
     void addCost_WhenValid_ShouldReturn201() {
@@ -96,6 +112,14 @@ class CostGraphControllerTest {
 
     @Test
     void getShortestPath_WhenNoPath_ShouldReturn422() {
+        // First, disconnect node 9 from the graph by removing edge 8-9
+        restTemplate.exchange(
+                "/api/costs?salePointIdA=8&salePointIdB=9",
+                org.springframework.http.HttpMethod.DELETE,
+                null,
+                Void.class);
+
+        // Now 1 and 9 are disconnected
         ResponseEntity<String> response = restTemplate.getForEntity(
                 "/api/costs/shortest-path?from=1&to=9", String.class);
 

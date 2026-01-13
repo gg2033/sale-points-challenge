@@ -40,14 +40,18 @@ class DijkstraServiceTest {
 
     @Test
     void findShortestPath_MultipleHops_ShouldReturnOptimalPath() {
-        // 1 -> 5: Optimal is 1->4->5 (11+5=16) vs 1->2->4->5 (2+10+5=17)
+        // 1 -> 5: Multiple optimal paths with cost 16
+        // Option 1: 1->4->5 (11+5=16)
+        // Option 2: 1->2->5 (2+14=16)
         ShortestPathDTO result = dijkstraService.findShortestPath(1, 5);
 
-        assertEquals(3, result.path().size());
+        // Verify path starts at 1 and ends at 5
         assertEquals(1, result.path().get(0));
-        assertEquals(4, result.path().get(1));
-        assertEquals(5, result.path().get(2));
+        assertEquals(5, result.path().get(result.path().size() - 1));
+        // Verify optimal cost
         assertEquals(16, result.totalCost());
+        // Verify path names match path IDs
+        assertEquals(result.path().size(), result.pathNames().size());
     }
 
     @Test
@@ -62,7 +66,9 @@ class DijkstraServiceTest {
 
     @Test
     void findShortestPath_NoPath_ShouldThrowNoPathFoundException() {
-        // 1 and 9 are not connected in initial graph
+        // Disconnect node 9 by removing edge 8-9
+        costGraphService.removeEdge(8, 9);
+        // Now 1 and 9 are not connected
         assertThrows(NoPathFoundException.class, () -> dijkstraService.findShortestPath(1, 9));
     }
 

@@ -1,6 +1,9 @@
 package com.gennari.demo.controller;
 
 import com.gennari.demo.model.dto.SalePointDTO;
+import com.gennari.demo.service.CostGraphService;
+import com.gennari.demo.service.SalePointService;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -16,6 +19,19 @@ class SalePointControllerTest {
 
     @Autowired
     private TestRestTemplate restTemplate;
+
+    @Autowired
+    private SalePointService salePointService;
+
+    @Autowired
+    private CostGraphService costGraphService;
+
+    @BeforeEach
+    void setUp() {
+        // Reset state before each test to avoid interference from other tests
+        salePointService.resetCache();
+        costGraphService.resetGraph();
+    }
 
     @Test
     void getAllSalePoints_ShouldReturn200WithList() {
