@@ -6,10 +6,10 @@ import java.math.BigDecimal;
 
 @Schema(description = "Request payload for creating a new accreditation")
 public record AccreditationRequest(
-        @Schema(description = "Transaction amount", example = "1500.75", minimum = "0.01")
+        @Schema(description = "Transaction amount (must be > 0)", example = "1500.75")
         BigDecimal amount,
 
-        @Schema(description = "ID of the sale point for this accreditation", example = "1", minimum = "1")
+        @Schema(description = "ID of the sale point for this accreditation", example = "1")
         Integer salePointId
 ) {
     public AccreditationRequest {

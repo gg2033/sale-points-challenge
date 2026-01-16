@@ -10,7 +10,7 @@ public record CostDTO(
         @Schema(description = "ID of the second sale point", example = "2")
         Integer salePointIdB,
 
-        @Schema(description = "Cost to travel between the sale points", example = "5", minimum = "0")
+        @Schema(description = "Cost to travel between the sale points (must be >= 0)", example = "5")
         Integer cost
 ) {
     // Validation is handled at service layer to allow testing invalid inputs

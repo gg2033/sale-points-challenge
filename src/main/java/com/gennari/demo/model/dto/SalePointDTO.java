@@ -4,10 +4,10 @@ import io.swagger.v3.oas.annotations.media.Schema;
 
 @Schema(description = "Sale point data transfer object representing a point of sale location")
 public record SalePointDTO(
-        @Schema(description = "Unique identifier for the sale point", example = "1", minimum = "1")
+        @Schema(description = "Unique identifier for the sale point", example = "1")
         Integer id,
 
-        @Schema(description = "Name of the sale point location", example = "CABA", minLength = 1)
+        @Schema(description = "Name of the sale point location", example = "CABA")
         String name
 ) {
     public SalePointDTO {

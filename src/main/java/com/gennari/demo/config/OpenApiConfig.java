@@ -69,4 +69,5 @@ public class OpenApiConfig {
                                 .name("Accreditations")
                                 .description("Create and query accreditation transactions persisted to PostgreSQL")));
     }
+
 }
