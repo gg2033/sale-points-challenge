@@ -1,6 +1,6 @@
 package com.gennari.demo.exception;
 
-public class NoPathFoundException extends RuntimeException {
+public final class NoPathFoundException extends DomainException {
     public NoPathFoundException(String message) {
         super(message);
     }

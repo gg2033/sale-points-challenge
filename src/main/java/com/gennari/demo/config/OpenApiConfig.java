@@ -42,8 +42,8 @@ public class OpenApiConfig {
                                 - **Accreditations**: Transaction processing with PostgreSQL persistence
 
                                 ## Architecture
-                                - Java 21 with modern features (Records, Pattern Matching)
-                                - Spring Boot 3.5.9
+                                - Java 21 with modern features (Records)
+                                - Spring Boot 3.3.6
                                 - Thread-safe concurrent caching
                                 - Layered architecture (Controller -> Service -> Repository)
                                 """)

@@ -12,29 +12,26 @@ import java.util.Map;
 @ControllerAdvice
 public class GlobalExceptionHandler {
 
-    @ExceptionHandler(SalePointNotFoundException.class)
-    public ResponseEntity<Map<String, Object>> handleNotFound(SalePointNotFoundException ex) {
-        return buildErrorResponse(HttpStatus.NOT_FOUND, ex.getMessage());
-    }
-
-    @ExceptionHandler(DuplicateSalePointException.class)
-    public ResponseEntity<Map<String, Object>> handleDuplicate(DuplicateSalePointException ex) {
-        return buildErrorResponse(HttpStatus.CONFLICT, ex.getMessage());
+    @ExceptionHandler(DomainException.class)
+    public ResponseEntity<Map<String, Object>> handleDomainExceptions(DomainException ex) {
+        if (ex instanceof SalePointNotFoundException spnfe) {
+            return buildErrorResponse(HttpStatus.NOT_FOUND, spnfe.getMessage());
+        }
+        if (ex instanceof DuplicateSalePointException dpe) {
+            return buildErrorResponse(HttpStatus.CONFLICT, dpe.getMessage());
+        }
+        if (ex instanceof InvalidCostException ice) {
+            return buildErrorResponse(HttpStatus.BAD_REQUEST, ice.getMessage());
+        }
+        if (ex instanceof NoPathFoundException npfe) {
+            return buildErrorResponse(HttpStatus.UNPROCESSABLE_ENTITY, npfe.getMessage());
+        }
+        return buildErrorResponse(HttpStatus.INTERNAL_SERVER_ERROR, ex.getMessage());
     }
 
     @ExceptionHandler(IllegalArgumentException.class)
     public ResponseEntity<Map<String, Object>> handleValidation(IllegalArgumentException ex) {
         return buildErrorResponse(HttpStatus.BAD_REQUEST, ex.getMessage());
-    }
-
-    @ExceptionHandler(InvalidCostException.class)
-    public ResponseEntity<Map<String, Object>> handleInvalidCost(InvalidCostException ex) {
-        return buildErrorResponse(HttpStatus.BAD_REQUEST, ex.getMessage());
-    }
-
-    @ExceptionHandler(NoPathFoundException.class)
-    public ResponseEntity<Map<String, Object>> handleNoPath(NoPathFoundException ex) {
-        return buildErrorResponse(HttpStatus.UNPROCESSABLE_ENTITY, ex.getMessage());
     }
 
     private ResponseEntity<Map<String, Object>> buildErrorResponse(HttpStatus status, String message) {

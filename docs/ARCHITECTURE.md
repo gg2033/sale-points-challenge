@@ -147,9 +147,6 @@ public class DijkstraService {
         // Dijkstra implementation with PriorityQueue
     }
 }
-
-// Future: Could add A* or Bellman-Ford implementations
-// @Service public class AStarService implements ShortestPathStrategy { }
 ```
 
 ### 6. Singleton Pattern (Spring Managed)
@@ -167,6 +164,8 @@ public class SalePointService {
 ---
 
 ## Java 21 Features
+
+The codebase currently uses records, sealed classes, virtual threads (in tests), and text blocks.
 
 ### 1. Records (Immutable DTOs)
 
@@ -192,9 +191,17 @@ Integer id = dto.id();       // Accessor method
 String name = dto.name();    // Accessor method
 ```
 
-### 2. Text Blocks
+### 2. Sealed Classes
 
-Used for multi-line strings in documentation and configuration:
+The domain exception hierarchy uses a sealed base class to restrict the allowed custom exceptions.
+
+### 3. Virtual Threads (Tests)
+
+Concurrency tests use Java 21 virtual threads to validate thread-safe cache reads.
+
+### 4. Text Blocks
+
+Used for multi-line strings in OpenAPI configuration:
 
 ```java
 // In OpenAPI configuration
@@ -208,7 +215,7 @@ Used for multi-line strings in documentation and configuration:
     """)
 ```
 
-### 3. Stream API with toList()
+### 5. Stream API with toList()
 
 Java 16+ terminal operation returning immutable list:
 
@@ -219,9 +226,9 @@ return salePointsCache.entrySet().stream()
     .toList();  // Returns unmodifiable List (Java 16+)
 ```
 
-### 4. Pattern Matching (Potential Enhancement)
+### 6. Pattern Matching (Potential Enhancement)
 
-While not currently used extensively, pattern matching can simplify type checks:
+Pattern matching is not currently used; this section describes a potential improvement for exception handling.
 
 ```java
 // Traditional approach (current)
@@ -234,6 +241,7 @@ if (ex instanceof SalePointNotFoundException spnfe) {
     return handleNotFound(spnfe);  // spnfe already cast
 }
 ```
+
 
 ---
 

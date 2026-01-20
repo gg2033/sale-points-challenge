@@ -1,6 +1,6 @@
 package com.gennari.demo.exception;
 
-public class DuplicateSalePointException extends RuntimeException {
+public final class DuplicateSalePointException extends DomainException {
     public DuplicateSalePointException(String message) {
         super(message);
     }

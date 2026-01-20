@@ -1,6 +1,6 @@
 package com.gennari.demo.exception;
 
-public class InvalidCostException extends RuntimeException {
+public final class InvalidCostException extends DomainException {
     public InvalidCostException(String message) {
         super(message);
     }

@@ -135,7 +135,7 @@ Document usage of:
 
 Add to `application.properties`:
 ```properties
-spring.datasource.url=jdbc:postgresql://localhost:5432/salepoints
+spring.datasource.url=jdbc:postgresql://localhost:5433/salepoints
 spring.datasource.username=<user>
 spring.datasource.password=<password>
 spring.jpa.hibernate.ddl-auto=update

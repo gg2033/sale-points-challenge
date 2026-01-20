@@ -144,7 +144,7 @@ com.gennari.demo/
 | **Repository Pattern** | Clean separation between data access and business logic |
 | **Service Layer Pattern** | Business rules encapsulated in dedicated services |
 | **DTO Pattern** | Request/response objects separate from entities |
-| **Strategy Pattern** | Shortest path algorithm abstracted (supports A*, Bellman-Ford) |
+| **Strategy Pattern** | Shortest path algorithm isolated in a dedicated service |
 | **Singleton Pattern** | Cache managers instantiated once per lifecycle |
 | **Builder Pattern** | Complex object construction (via Lombok `@Builder`) |
 
@@ -153,10 +153,9 @@ com.gennari.demo/
 | Feature | Implementation |
 |---------|----------------|
 | **Records** | Immutable DTOs (`SalePointDTO`, `CostDTO`, `AccreditationDTO`) |
-| **Pattern Matching** | Enhanced `instanceof` checks in exception handlers |
-| **Sealed Classes** | Restricted exception hierarchy for type safety |
-| **Virtual Threads** | High-concurrency cache testing |
-| **Text Blocks** | Clean SQL queries and JSON examples |
+| **Sealed Classes** | Domain exception hierarchy (`DomainException`) |
+| **Virtual Threads** | Concurrent cache read test (`SalePointServiceTest`) |
+| **Text Blocks** | OpenAPI description text |
 
 ---
 
@@ -247,7 +246,7 @@ CREATE DATABASE salepoints;
 spring.application.name=sale-points-v2
 
 # PostgreSQL Configuration
-spring.datasource.url=jdbc:postgresql://localhost:5432/salepoints
+spring.datasource.url=jdbc:postgresql://localhost:5433/salepoints
 spring.datasource.username=postgres
 spring.datasource.password=yourpassword
 spring.datasource.driver-class-name=org.postgresql.Driver
@@ -360,9 +359,7 @@ curl -X POST http://localhost:8080/api/costs \
 #### 2. Remove Cost Edge
 
 ```bash
-curl -X DELETE http://localhost:8080/api/costs \
-  -H "Content-Type: application/json" \
-  -d '{"fromId": 1, "toId": 11}'
+curl -X DELETE "http://localhost:8080/api/costs?salePointIdA=1&salePointIdB=11"
 ```
 
 **Response:** `204 No Content`
@@ -473,6 +470,25 @@ curl -X GET http://localhost:8080/api/accreditations
     "salePointName": "Córdoba",
     "amount": 2340.00,
     "receptionDate": "2026-01-07T15:45:12.456"
+  }
+]
+```
+
+#### 3. List Accreditations by Sale Point
+
+```bash
+curl -X GET http://localhost:8080/api/accreditations/1
+```
+
+**Response:**
+```json
+[
+  {
+    "id": 1,
+    "salePointId": 1,
+    "salePointName": "CABA",
+    "amount": 1500.75,
+    "receptionDate": "2026-01-07T14:30:00.123"
   }
 ]
 ```

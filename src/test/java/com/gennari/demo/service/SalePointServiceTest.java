@@ -6,7 +6,12 @@ import com.gennari.demo.model.dto.SalePointDTO;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import java.util.ArrayList;
 import java.util.List;
+import java.util.concurrent.ConcurrentLinkedQueue;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.Future;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -87,5 +92,24 @@ class SalePointServiceTest {
     @Test
     void deleteSalePoint_WhenNotExists_ShouldThrowException() {
         assertThrows(SalePointNotFoundException.class, () -> service.deleteSalePoint(999));
+    }
+
+    @Test
+    void concurrentReads_ShouldBeThreadSafeWithVirtualThreads() throws Exception {
+        ExecutorService executor = Executors.newVirtualThreadPerTaskExecutor();
+        ConcurrentLinkedQueue<SalePointDTO> results = new ConcurrentLinkedQueue<>();
+
+        try (executor) {
+            List<Future<?>> futures = new ArrayList<>();
+            for (int i = 0; i < 50; i++) {
+                futures.add(executor.submit(() -> results.add(service.getSalePointById(1))));
+            }
+            for (Future<?> future : futures) {
+                future.get();
+            }
+        }
+
+        assertEquals(50, results.size());
+        assertTrue(results.stream().allMatch(dto -> "CABA".equals(dto.name())));
     }
 }
