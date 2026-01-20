@@ -566,15 +566,24 @@ The Dockerfile includes a lightweight TCP healthcheck against port 8080, so the 
 
 ### Docker Compose (Full Stack)
 
+Create a `.env` file (example in repo) to supply database and JVM settings used by Compose.
+
 ```bash
 # Start application + PostgreSQL
 docker-compose up -d
 
 # View logs
-docker-compose logs -f app
+docker-compose logs -f sale-points
 
 # Stop all services
 docker-compose down
+```
+
+### Docker Compose (Production Overlay)
+
+```bash
+# Use base compose + production overrides
+docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d
 ```
 
 **Access API:** `http://localhost:8080`
