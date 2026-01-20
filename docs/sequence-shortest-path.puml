@@ -1,0 +1,19 @@
+@startuml
+actor Client
+participant "CostGraphController" as Controller
+participant "DijkstraService" as Dijkstra
+participant "CostGraphService" as Graph
+participant "SalePointService" as SalePointService
+
+Client -> Controller: GET /api/costs/shortest-path?from&to
+Controller -> Dijkstra: findShortestPath(from, to)
+Dijkstra -> SalePointService: getSalePointById(from)
+Dijkstra -> SalePointService: getSalePointById(to)
+loop for each node
+  Dijkstra -> Graph: getNeighbors(nodeId)
+  Graph -> SalePointService: getSalePointById(neighborId)
+  Graph --> Dijkstra: NeighborDTO
+end
+Dijkstra --> Controller: ShortestPathDTO
+Controller --> Client: 200 OK
+@enduml

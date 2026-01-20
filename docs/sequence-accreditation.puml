@@ -1,0 +1,17 @@
+@startuml
+actor Client
+participant "AccreditationController" as Controller
+participant "AccreditationService" as Service
+participant "SalePointService" as SalePointService
+participant "AccreditationRepository" as Repository
+
+Client -> Controller: POST /api/accreditations
+Controller -> Service: createAccreditation(request)
+Service -> SalePointService: getSalePointById(salePointId)
+SalePointService --> Service: SalePointDTO
+Service -> Service: enrich with timestamp + name
+Service -> Repository: save(accreditation)
+Repository --> Service: Accreditation
+Service --> Controller: AccreditationResponse
+Controller --> Client: 201 Created
+@enduml

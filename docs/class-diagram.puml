@@ -1,0 +1,67 @@
+@startuml
+skinparam classAttributeIconSize 0
+
+package "com.gennari.demo" {
+  class SalePointsV2Application
+}
+
+package "controller" {
+  class SalePointController
+  class CostGraphController
+  class AccreditationController
+}
+
+package "service" {
+  class SalePointService
+  class CostGraphService
+  class DijkstraService
+  class AccreditationService
+}
+
+package "repository" {
+  interface AccreditationRepository
+}
+
+package "model.entity" {
+  class Accreditation
+}
+
+package "model.dto" {
+  class SalePointDTO
+  class CostDTO
+  class NeighborDTO
+  class ShortestPathDTO
+  class AccreditationRequest
+  class AccreditationResponse
+}
+
+package "exception" {
+  class DomainException
+  class SalePointNotFoundException
+  class DuplicateSalePointException
+  class InvalidCostException
+  class NoPathFoundException
+}
+
+SalePointController --> SalePointService
+CostGraphController --> CostGraphService
+CostGraphController --> DijkstraService
+AccreditationController --> AccreditationService
+
+SalePointService ..> SalePointDTO
+CostGraphService ..> NeighborDTO
+CostGraphService ..> SalePointService
+DijkstraService ..> ShortestPathDTO
+DijkstraService ..> CostGraphService
+DijkstraService ..> SalePointService
+AccreditationService ..> AccreditationRepository
+AccreditationService ..> Accreditation
+AccreditationService ..> AccreditationRequest
+AccreditationService ..> AccreditationResponse
+AccreditationService ..> SalePointService
+
+DomainException <|-- SalePointNotFoundException
+DomainException <|-- DuplicateSalePointException
+DomainException <|-- InvalidCostException
+DomainException <|-- NoPathFoundException
+@enduml

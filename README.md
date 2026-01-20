@@ -675,6 +675,9 @@ docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d
 
 ## 📚 Additional Documentation
 
+- **[docs/class-diagram.puml](docs/class-diagram.puml)** - PlantUML class diagram
+- **[docs/sequence-accreditation.puml](docs/sequence-accreditation.puml)** - PlantUML sequence for accreditation flow
+- **[docs/sequence-shortest-path.puml](docs/sequence-shortest-path.puml)** - PlantUML sequence for shortest path flow
 - **[CLAUDE.md](CLAUDE.md)** - Technical guidance for Claude Code
 - **[.claude/rules.md](.claude/rules.md)** - Project coding standards and requirements
 - **[.claude/prompts/](.claude/prompts/)** - Reusable development prompts
