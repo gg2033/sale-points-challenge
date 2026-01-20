@@ -6,7 +6,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 **Sale Points Management API** - Spring Boot REST application for managing sale points, route costs, and accreditations.
 
-- **Tech Stack:** Java 21, Spring Boot 3.5.9, Maven, Lombok
+- **Tech Stack:** Java 21, Spring Boot 3.3.6, Maven, Lombok
 - **Architecture:** Layered architecture with in-memory caches and external database persistence
 - **Package:** `com.gennari.demo`
 

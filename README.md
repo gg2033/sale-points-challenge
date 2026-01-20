@@ -20,7 +20,7 @@ This is a **Spring Boot REST API** developed as part of a technical challenge. T
 ## 🛠️ Technical Stack
 
 - **Java 21** - Latest LTS with modern features
-- **Spring Boot 3.5.9** - REST API framework
+- **Spring Boot 3.3.6** - REST API framework
 - **Maven** - Build automation and dependency management
 - **Lombok** - Boilerplate reduction
 - **PostgreSQL/MySQL** - External database for persistence
@@ -929,7 +929,7 @@ This project is part of a technical assessment challenge.
 **Author:** Gustavo Gennari
 **Project:** Sale Points Management API
 **Date:** January 2025
-**Framework:** Spring Boot 3.5.9
+**Framework:** Spring Boot 3.3.6
 **Language:** Java 21
 
 ---
