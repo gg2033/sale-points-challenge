@@ -524,6 +524,10 @@ start target/site/jacoco/index.html  # Windows
 
 ## 🐳 Docker
 
+### Build Context
+
+The repository includes a `.dockerignore` to keep the Docker build context small by excluding build output and IDE files.
+
 ### Build Image
 
 ```bash
@@ -539,6 +543,10 @@ docker run -p 8080:8080 \
   -e SPRING_DATASOURCE_PASSWORD=yourpassword \
   sale-points-v2:latest
 ```
+
+### Container Healthcheck
+
+The Dockerfile includes a lightweight TCP healthcheck against port 8080, so the container is marked healthy once the application listens on that port.
 
 ### Docker Compose (Full Stack)
 
